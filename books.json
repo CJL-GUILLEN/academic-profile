@@ -1,0 +1,43 @@
+{
+  "author": "CJL-GUILLEN",
+  "title": "Perfil Académico",
+  "lastUpdated": "2026-08-04",
+  "books": [
+    {
+      "id": 1,
+      "title": "Título del Libro 1",
+      "author": "CJL-GUILLEN",
+      "year": 2024,
+      "publisher": "Editorial/Plataforma",
+      "isbn": "XXX-X-XXXXXXX-X",
+      "description": "Descripción breve del contenido y temas principales del libro.",
+      "keywords": ["tema1", "tema2", "tema3"],
+      "link": "https://ejemplo.com/libro1",
+      "status": "published"
+    },
+    {
+      "id": 2,
+      "title": "Título del Libro 2",
+      "author": "CJL-GUILLEN",
+      "year": 2024,
+      "publisher": "Editorial/Plataforma",
+      "isbn": "XXX-X-XXXXXXX-X",
+      "description": "Descripción breve del contenido y temas principales del libro.",
+      "keywords": ["tema1", "tema2", "tema3"],
+      "link": "https://ejemplo.com/libro2",
+      "status": "published"
+    },
+    {
+      "id": 3,
+      "title": "Título del Libro 3",
+      "author": "CJL-GUILLEN",
+      "year": 2025,
+      "publisher": "Editorial/Plataforma",
+      "isbn": "XXX-X-XXXXXXX-X",
+      "description": "Descripción breve del contenido y temas principales del libro.",
+      "keywords": ["tema1", "tema2", "tema3"],
+      "link": "https://ejemplo.com/libro3",
+      "status": "in_progress"
+    }
+  ]
+}

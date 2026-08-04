@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Académico - CJL-GUILLEN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Perfil Académico</h1>
+            <p class="subtitle">CJL-GUILLEN</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="books-section">
+            <h2>📚 Libros Publicados</h2>
+            <div id="books-list" class="books-grid">
+                <p>Cargando libros...</p>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <h2>Estadísticas</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-books">0</span>
+                    <p>Libros Totales</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="published-books">0</span>
+                    <p>Publicados</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="in-progress-books">0</span>
+                    <p>En Progreso</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CJL-GUILLEN. Perfil Académico. <a href="https://github.com/CJL-GUILLEN/academic-profile">Ver en GitHub</a></p>
+    </footer>
+
+    <script>
+        // Cargar datos de libros
+        async function loadBooks() {
+            try {
+                const response = await fetch('books.json');
+                const data = await response.json();
+                renderBooks(data);
+                updateStats(data);
+            } catch (error) {
+                console.error('Error al cargar libros:', error);
+                document.getElementById('books-list').innerHTML = 
+                    '<p class="error">Error al cargar los datos de libros.</p>';
+            }
+        }
+
+        function renderBooks(data) {
+            const booksList = document.getElementById('books-list');
+            
+            if (data.books && data.books.length > 0) {
+                booksList.innerHTML = data.books
+                    .sort((a, b) => b.year - a.year)
+                    .map(book => `
+                        <div class="book-card ${book.status}">
+                            <div class="book-header">
+                                <h3>${book.title}</h3>
+                                <span class="status-badge">${book.status === 'published' ? '✓ Publicado' : '◐ En progreso'}</span>
+                            </div>
+                            <p class="book-year">${book.year}</p>
+                            <p class="book-publisher">${book.publisher}</p>
+                            <p class="book-description">${book.description}</p>
+                            <div class="book-keywords">
+                                ${book.keywords.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                            ${book.link ? `<a href="${book.link}" target="_blank" class="book-link">Ver más →</a>` : ''}
+                        </div>
+                    `)
+                    .join('');
+            } else {
+                booksList.innerHTML = '<p>No hay libros registrados aún.</p>';
+            }
+        }
+
+        function updateStats(data) {
+            const total = data.books.length;
+            const published = data.books.filter(b => b.status === 'published').length;
+            const inProgress = data.books.filter(b => b.status === 'in_progress').length;
+
+            document.getElementById('total-books').textContent = total;
+            document.getElementById('published-books').textContent = published;
+            document.getElementById('in-progress-books').textContent = inProgress;
+        }
+
+        // Cargar libros al abrir la página
+        document.addEventListener('DOMContentLoaded', loadBooks);
+    </script>
+</body>
+</html>
